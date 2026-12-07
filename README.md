@@ -24,9 +24,8 @@ leaves the function's size and reference count unchanged, so ghidriff's default 
 | `bins/com.apple.iokit.IOSurface.iPhone13_3.24A446` | `cc90ce7aae28dc853476554e3bd3f9e0d747a2265efdc224f75778d5dc3ca7bf` |
 | `bins/com.apple.iokit.IOSurface.iPhone13_3.24B119` | `6b6d3d1f2795ace5620c80806ef4cd0d11101165e640d429526beafd5852d346` |
 
-- CVE-2026-112554, IOStorageFamily: `FUN_fffffff009b770e0` (24A446) ↔ `FUN_fffffff009bb2d60` (24B119). A GPT
-  partition-name scan bound changes from 72 to 36 UTF-16 units.
-- CVE-2026-112477, IOSurface: `FUN_fffffff009bae76c` (24A446). A call loses an argument.
+- IOStorageFamily: `FUN_fffffff009b770e0` (24A446) ↔ `FUN_fffffff009bb2d60` (24B119).
+- IOSurface: `FUN_fffffff009bae76c` (24A446).
 
 ## iOS CoreMedia with a fix inside a switch case (arm64e)
 
@@ -37,7 +36,6 @@ The iPhone13,3 CoreMedia dylib from iOS builds 24A446 and 24B119, extracted from
 | `bins/CoreMedia.iPhone13_3.24A446` | `f959c7178a64bdddd03695e2e786ca812ccd2827dc8dc2378e15e072ef3076b8` |
 | `bins/CoreMedia.iPhone13_3.24B119` | `4da11f3fd8155e7d733151db2a9f98297dac7932a9cacab7e52645b0ec6e1c22` |
 
-- CVE-2026-112688: `_hevcbridgeParseVdrDmDataPayloadExMetadatatBlocks` (24A446) ↔
-  `_hevcbridgeParseVdrDmDataPayloadExMetadataBlocks` (24B119), 5,052 → 5,080 bytes; the new build adds three count
-  checks. The checks sit in the cases of a relative jump table that Ghidra 12.0 and 12.2 don't recover, so without
-  ghidriff's switch repair both bodies end at the switch (944 bytes) and match as identical.
+- `_hevcbridgeParseVdrDmDataPayloadExMetadatatBlocks` (24A446) ↔ `_hevcbridgeParseVdrDmDataPayloadExMetadataBlocks`
+  (24B119). The change sits in the cases of a relative jump table that Ghidra 12.0 and 12.2 don't recover, so without
+  ghidriff's switch repair both bodies end at the switch and match as identical.
